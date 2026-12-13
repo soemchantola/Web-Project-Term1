@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Profile</title>
+        <link rel="stylesheet" href="profile.css">
+    </head>
+    <body>
+        <div class="main">
+            <div class="editProfile">
+                <p><strong>Edit Profile</strong></p>
+            </div>
+            <div class="profilePicture">
+                <img src="profilePic.png" alt="profile-pic">
+            </div>
+            <div class="fillOut">
+
+                <div class="nameField">
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required>
+                </div>
+                <div class="emailField">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="emailAddress" name="email" placeholder="Enter Your Email Address" required>
+                </div>
+                <div class="roleField">
+                    <label for="role">Role:</label>
+                    <input type="text" readonly name="role" id="role" placeholder="YouthServe's Admin" required>
+                </div>
+                <div class="phoneField">
+                    <label for="phoneNumber">Phone Number:</label>
+                    <input type="tel" name="number" id="phoneNumber" placeholder="Enter your Phone Number" required>
+                </div>
+                <div class="bioField">
+                    <label for="bio">Bio:</label>
+                    <textarea name="bio" id="profileBio" placeholder="Tell us about yourself..." rows="3"></textarea>
+                </div>
+            </div>
+            <div class="submitButton">
+                <button type="submit" class="saveBtn">Save Changes</button>
+                <a href="admin.html" class="cancelBtn">Cancel</a>
+            </div>
+
+        </div>
+        
+        
+
+        <script src="profile.js"></script>
+
+
+    </body>
+</html>

@@ -113,6 +113,9 @@ body{
   flex-shrink: 0;
   cursor: pointer;
 }
+.logo .menu img{
+  margin-left: auto;
+}
 
 .topBar {
   display: flex;
@@ -326,7 +329,6 @@ body{
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: #246b47;
   color: #ffffff;
   font-size: 0.82rem;
   font-weight: 700;
@@ -334,6 +336,12 @@ body{
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+.profileAvatar img{
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+
 }
 
 .profileInfo {

@@ -130,3 +130,26 @@ if (profileContainer && profileBtn) {
     }
   });
 }
+
+
+
+document.addEventListener("DOMContentLoaded", ()=>{
+    const savedName = localStorage.getItem("profileFullName");
+    const profileNameDisplay = document.querySelector(".profileName");
+    if(savedName && profileNameDisplay){
+        profileNameDisplay.textContent = savedName;
+    }
+});
+
+
+const signOut = document.querySelector(".profileLogout");
+const profileNameDisplay = document.querySelector(".profileName");
+const noName = "No Name";
+if(signOut){
+    signOut.addEventListener("click", ()=>{
+        if(profileNameDisplay){
+            profileNameDisplay.textContent = noName; 
+        }
+        localStorage.setItem("profileFullName", noName);
+    });
+}
