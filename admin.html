@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouthServe Admin</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="main">
+      <div class="topBar">
+        <div class="logo">
+          <img class="menu" id="menuBtn" src="menu.png" alt="Menu" />
+          <img src="logo.png" alt="YouthServe logo" />
+        </div>
+        <div class="topRight">
+          <div class="search" id="searchContainer">
+            <button type="button" class="iconBtn searchBtn" id="searchToggleBtn" aria-label="Search">
+              <img src="search.png" alt="Search" />
+            </button>
+            <input type="search" class="searchInput" id="dashboardSearchInput" placeholder="Search role, orgs, or applicants..." aria-label="Search dashboard">
+          </div>
+          <div class="notification" id="notificationContainer">
+            <button type="button" class="iconBtn notificationBtn" id="notificationBtn" aria-label="Notifications" aria-expanded="false">
+              <img src="notification.png" alt="Notifications" />
+              <span class="notifDot" id="notiDot">3</span>
+            </button>
+            <div class="notifDropdown" id="notifDropdown" aria-label="Notifications list">
+              <div class="notifHeader">
+                <span>Notifications</span>
+                <button type="button" class="markReadBtn" id="markReadBtn">
+                  Mark all read
+                </button>
+              </div>
+
+              <div class="notifList">
+                <div class="notifItem is-unread">
+                  <p class="notifTitle">New CV submitted</p>
+                  <p class="notifDesc">Sokha Chan applied for Community Garden Coordinator</p>
+                  <span class="notifTime">2h ago</span>
+                </div>
+
+                <div class="notifItem is-unread">
+                  <p class="notifTitle">Pending review reminder</p>
+                  <p class="notifDesc">9 CVs are waiting for Youth Literacy Mentor</p>
+                  <span class="notifTime">5h ago</span>
+                </div>
+
+                <div class="notifItem">
+                  <p class="notifTitle">Role closed</p>
+                  <p class="notifDesc">Elderly Care Companion reached its deadline</p>
+                  <span class="notifTime">Yesterday</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="profile" id="profileContainer">
+            <button type="button" class="iconBtn profileBtn" id="profileBtn" aria-label="Profile menu" aria-expanded="false">
+              <img src="profile.png" alt="Profile" />
+            </button>
+            <div class="profileDropdown" id="profileDropdown" aria-label="Account menu">
+              <div class="profileHeader">
+                <div class="profileAvatar">SC</div>
+                <div class="profileInfo">
+                  <p class="profileName">Soem Chantola</p>
+                  <p class="profileRole">YouthServe Admin</p>
+                </div>
+              </div>
+              <div class="profileLinks">
+                <a href="#profile" class="profileLink">My Profile</a>
+                <a href="#settings" class="profileLink">Account Settings</a>
+                <button type="button" class="profileLink profileLogout" id="logoutBtn">
+                  Sign Out
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottomBar">
+        <div class="drawerBackdrop" id="drawerBackdrop"></div>
+        <aside class="dashboard" id="dashboardDrawer" aria-label="Sidebar Menu">
+          <div class="drawerHeader">
+            <img class="drawLogo" src="logo.png" alt="YouthServe" />
+            <button
+              type="button"
+              class="closeDrawerBtn"
+              id="closeDrawerBtn"
+              aria-label="Close Menu"
+            >
+              &times;
+            </button>
+          </div>
+          <nav class="drawerNav">
+            <a href="dashboard.html" class="drawerLink active"
+              ><p>Dashboard</p>
+              <img src="home.png" alt="Home"
+            /></a>
+            <a href="#opportunities" class="drawerLink"
+              ><p>Opportunities</p>
+              <img src="opportunity.png" alt="opportunity"
+            /></a>
+            <a href="#submissions" class="drawerLink"
+              ><p>Submitted CVs</p>
+              <img src="submit.png" alt="submit"
+            /></a>
+            <a href="#placements" class="drawerLink"
+              ><p>Placements</p>
+              <img src="replacement.png" alt="replacement"
+            /></a>
+            <a href="#settings" class="drawerLink"
+              ><p>Settings</p>
+              <img src="setting.png" alt="setting"
+            /></a>
+          </nav>
+        </aside>
+
+        <div class="mainPage">
+          <div class="top">
+            <div class="item1 a1">
+              <img src="opportunity.png" alt="rocket" />
+              <p>Active Opportunities</p>
+              <p>142</p>
+            </div>
+            <div class="item1 b1">
+              <img src="submit.png" alt="document" />
+              <p>Submitted CV's</p>
+              <p>1,840</p>
+            </div>
+            <div class="item1 c1">
+              <img src="replacementClock.png" alt="clock" />
+              <p>Placements Made</p>
+              <p>18,650hours</p>
+            </div>
+            <div class="item1 d1">
+              <img src="pendingReview.png" alt="pending" />
+              <p>Pending Review</p>
+              <p>35</p>
+            </div>
+          </div>
+          <div class="volunteer">
+            <div class="volunteerHeader">
+              <h3>Volunteer Roles</h3>
+            </div>
+
+            <div class="tableWrap">
+              <table class="rolesTable">
+                <thead>
+                  <tr>
+                    <th>Opportunity</th>
+                    <th>Organization</th>
+                    <th>Applicants</th>
+                    <th>Status</th>
+                    <th>Deadline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="roleTitle">Community Garden Coordinator</td>
+                    <td>YouthServe Community Garden</td>
+                    <td>
+                      <span>28 applied</span>
+                      <small>(8 pending CVs)</small>
+                    </td>
+                    <td><span class="badge badge--open">Open</span></td>
+                    <td>Dec 22, 2026</td>
+                  </tr>
+                  <tr>
+                    <td class="roleTitle">Youth Literacy Mentor</td>
+                    <td>Read &amp; Rise Initiative</td>
+                    <td>
+                      <span>42 applied</span>
+                      <small>(9 pending CVs)</small>
+                    </td>
+                    <td><span class="badge badge--open">Open</span></td>
+                    <td>Jan 15, 2027</td>
+                  </tr>
+                  <tr>
+                    <td class="roleTitle">Elderly Care Companion</td>
+                    <td>Warm Hearts Senior Care</td>
+                    <td>
+                      <span>18 applied</span>
+                    </td>
+                    <td><span class="badge badge--closed">Closed</span></td>
+                    <td>Nov 30, 2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="queue">
+            <div class="queueHeader">
+              <h3>Recent CV Submissions</h3>
+              <span class="queueCount">3 new</span>
+            </div>
+
+            <div class="submissionList">
+              <div class="submissionCard">
+                <div class="submissionTop">
+                  <div>
+                    <p class="applicantName">Sokha Chan</p>
+                    <p class="submissionRole">Community Garden Coordinator</p>
+                  </div>
+                  <span class="badge badge--pending">Pending</span>
+                </div>
+                <div class="submissionMeta">
+                  <span>YouthServe Community Garden</span>
+                  <span>2h ago</span>
+                </div>
+              </div>
+
+              <div class="submissionCard">
+                <div class="submissionTop">
+                  <div>
+                    <p class="applicantName">Dara Meas</p>
+                    <p class="submissionRole">Youth Literacy Mentor</p>
+                  </div>
+                  <span class="badge badge--reviewed">Reviewed</span>
+                </div>
+                <div class="submissionMeta">
+                  <span>Read &amp; Rise Initiative</span>
+                  <span>Yesterday</span>
+                </div>
+              </div>
+
+              <div class="submissionCard">
+                <div class="submissionTop">
+                  <div>
+                    <p class="applicantName">Bopha Lim</p>
+                    <p class="submissionRole">Community Garden Coordinator</p>
+                  </div>
+                  <span class="badge badge--pending">Pending</span>
+                </div>
+                <div class="submissionMeta">
+                  <span>YouthServe Community Garden</span>
+                  <span>Dec 10, 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="admin.js"></script>
+  </body>
+</html>
