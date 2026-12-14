@@ -614,6 +614,9 @@ body{
 body {
   font-family: "myFont", sans-serif;
 }
+.is-hidden{
+  display: none !important;
+}
 .d1 {
   background-color: wheat;
   border-radius: 10px;
@@ -737,17 +740,97 @@ body {
 }
 
 @media (min-width: 768px) {
+  .main {
+    min-height: 100vh;
+    background-color: #f4f7f4;
+  }
+
   .topBar {
-    padding: 8px 24px;
+    align-items: center;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dce5dc;
+    padding: 10px 24px;
   }
 
-  .logo img:not(.menu) {
-    width: 210px;
-    max-width: none;
+  /* Hide mobile drawer triggers on tablet/laptop */
+  .menu,
+  .closeDrawerBtn,
+  .drawerBackdrop {
+    display: none !important;
   }
 
-  .topRight img {
-    width: 22px;
-    height: 22px;
+  .bottomBar {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* Sidebar becomes a fixed-width left panel */
+  .dashboard {
+    position: sticky;
+    top: 0;
+    left: auto;
+    width: 240px;
+    max-width: 240px;
+    height: calc(100vh - 58px);
+    box-shadow: none;
+    border-right: 1px solid #dce5dc;
+    transform: translateX(0);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .mainPage {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    gap: 22px;
+  }
+
+  /* 2x2 stat grid on tablet */
+  .top {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .item1.a1,
+  .item1.b1,
+  .item1.c1,
+  .item1.d1 {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Recent CV cards side-by-side on tablet/laptop */
+  .submissionList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .drawLogo{
+    display: none;
+  }
+  .drawerHeader{
+    display: none;
+  }
+}
+
+/* Wider Laptop / Desktop Layout */
+@media (min-width: 1024px) {
+  .top {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .submissionList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .drawlogo{
+    display: none;
+  }
+  .drawerHeader{
+    display: none;
   }
 }

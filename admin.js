@@ -153,3 +153,15 @@ if(signOut){
         localStorage.setItem("profileFullName", noName);
     });
 }
+
+
+const mainTop = document.getElementsByClassName("top");
+const volunteer = document.getElementsByClassName("volunteer");
+const submittedButton = document.querySelector(".link2");
+
+if(submittedButton){
+    submittedButton.addEventListener("click", ()=>{
+        hide
+
+    });
+}
