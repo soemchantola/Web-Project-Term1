@@ -182,9 +182,23 @@
               <p>35</p>
             </div>
           </div>
+         <!-- ADDED/UPDATED: Replaced <div class="center"> with <button type="button"> + id="openAddOppBtn" for keyboard accessibility and JS binding -->
+          <button type="button" class="center" id="openAddOppBtn">
+            <div class="addOpportunities">
+              <p><strong>Add Volunteer's Opportunities</strong></p>
+              <img src="add.png" alt="ADD" />
+            </div>
+          </button>
           <div class="volunteer">
             <div class="volunteerHeader">
               <h3>Volunteer Roles</h3>
+              <button
+                type="button"
+                class="clearExpiredBtn"
+                id="clearExpiredBtn"
+              >
+                Clear Expired
+              </button>
             </div>
 
             <div class="tableWrap">
@@ -283,6 +297,69 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+    <!-- ADDED: Modal dialog before <script src="admin.js"> for entering new volunteer opportunities -->
+    <div class="modalBackdrop is-hidden" id="addOppModal" aria-hidden="true">
+      <div
+        class="modalCard"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="addOppTitle"
+      >
+        <div class="modalHeader">
+          <h3 id="addOppTitle">Add Volunteer Opportunity</h3>
+          <button
+            type="button"
+            class="closeDrawerBtn"
+            id="closeOppModalBtn"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <form id="addOppForm" class="modalForm">
+          <label>
+            Opportunity Title
+            <input
+              type="text"
+              name="title"
+              required
+              placeholder="e.g. Beach Cleanup Lead"
+            />
+          </label>
+          <label>
+            Organization
+            <input
+              type="text"
+              name="org"
+              required
+              placeholder="e.g. Clean Coast Youth"
+            />
+          </label>
+          <label>
+            Status
+            <select name="status">
+              <option value="open">Open</option>
+              <option value="closed">Closed</option>
+            </select>
+          </label>
+          <label>
+            Deadline
+            <input
+              type="text"
+              name="deadline"
+              required
+              placeholder="e.g. Jan 30, 2027"
+            />
+          </label>
+          <div class="modalActions">
+            <button type="button" class="btnSecondary" id="cancelOppBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btnPrimary">Add Opportunity</button>
+          </div>
+        </form>
       </div>
     </div>
     <script src="admin.js"></script>

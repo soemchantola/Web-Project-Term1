@@ -84,6 +84,21 @@ body{
   gap: 6px;
 }
 
+/* Overrides default browser <button> borders/fonts so .center keeps its green-yellow layout */
+button.center {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+button.center:hover {
+  filter: brightness(0.96);
+}
+
+
+
 .drawerLink {
   text-decoration: none;
   color: #18261e;
@@ -644,6 +659,67 @@ body {
   width: 150px;
 }
 
+.addOpportunities{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background-color: yellowgreen;
+  border-radius: 10px;
+  width: 350px;
+  height: 10vh;
+}
+
+.addOpportunities img{
+  width: 30px;
+  height: 5vh;
+
+}
+button.center {
+  background-color: greenyellow;
+  border-radius: 10px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: min(350px, 100%);
+  height: 10vh;
+}
+.center{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 350px;
+  border-radius: 10px;
+  height: 10vh; 
+}
+
+
+.clearExpiredBtn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #c5d0c6;
+  background-color: #f4f7f4;
+  color: #18261e;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clearExpiredBtn:hover {
+  background-color: #eef5ec;
+  border-color: #246b47;
+  color: #246b47;
+}
+
+
 .queue {
   background-color: #ffffff;
   border: 1px solid #dce5dc;
@@ -737,6 +813,94 @@ body {
   background-color: #e7f4ec;
   color: #1f6b43;
   flex-shrink: 0;
+}
+
+/* ADDED: Modal overlay, card, form, and action button styles before the 768px media query */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 38, 30, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1200;
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #dce5dc;
+  padding: 18px;
+  box-sizing: border-box;
+  box-shadow: 0 16px 36px rgba(24, 38, 30, 0.2);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.modalHeader h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #18261e;
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modalForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #18261e;
+}
+
+.modalForm input,
+.modalForm select {
+  padding: 8px 10px;
+  border: 1px solid #c5d0c6;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btnPrimary,
+.btnSecondary {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnPrimary {
+  background-color: #246b47;
+  color: #ffffff;
+  border: none;
+}
+
+.btnSecondary {
+  background-color: #f4f7f4;
+  color: #18261e;
+  border: 1px solid #c5d0c6;
 }
 
 @media (min-width: 768px) {
