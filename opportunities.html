@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="main">
+
+        <!-- TOP BAR -->
+        <div class="topBar">
+
+            <!-- Logo and Menu -->
+            <div class="logo">
+                <img class="menu" id="menuBtn" src="menu.png" alt="Menu">
+                <img class="logoImg" src="logo.png" alt="YouthServe logo">
+            </div>
+
+            <!-- Right Side -->
+            <div class="topRight">
+
+                <!-- Search -->
+                <div class="search" id="searchContainer">
+                    <button type="button" class="iconBtn searchBtn" id="searchToggleBtn" aria-label="Search">
+                        <img src="search.png" alt="Search">
+                    </button>
+
+                    <input type="search" class="searchInput" id="dashboardSearchInput" placeholder="Search opportunities..." aria-label="Search opportunities">
+                </div>
+
+                <!-- Notifications -->
+                <div class="notification" id="notificationContainer">
+                    <button type="button" class="iconBtn notificationBtn" id="notificationBtn" aria-label="Notifications" aria-expanded="false">
+                        <img src="notification.png" alt="Notifications">
+                        <span class="notifDot" id="notiDot">3</span>
+                    </button>
+
+                    <div class="notifDropdown" id="notifDropdown">
+                        <div class="notifHeader">
+                            <span>Notifications</span>
+                            <button type="button" class="markReadBtn" id="markReadBtn">Mark all read</button>
+                        </div>
+
+                        <div class="notifList">
+                            <div class="notifItem is-unread">
+                                <p class="notifTitle">New CV submitted</p>
+                                <p class="notifDesc">Sokha Chan applied for Community Garden Coordinator</p>
+                                <span class="notifTime">2h ago</span>
+                            </div>
+
+                            <div class="notifItem is-unread">
+                                <p class="notifTitle">Pending review reminder</p>
+                                <p class="notifDesc">9 CVs are waiting for Youth Literacy Mentor</p>
+                                <span class="notifTime">5h ago</span>
+                            </div>
+
+                            <div class="notifItem">
+                                <p class="notifTitle">Role closed</p>
+                                <p class="notifDesc">Elderly Care Companion reached its deadline</p>
+                                <span class="notifTime">Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div class="profile" id="profileContainer">
+                    <button type="button" class="iconBtn profileBtn" id="profileBtn" aria-label="Profile menu" aria-expanded="false">
+                        <img src="profile.png" alt="Profile">
+                    </button>
+
+                    <div class="profileDropdown" id="profileDropdown">
+                        <div class="profileHeader">
+                            <div class="profileAvatar">
+                                <img src="profilePic.png" alt="Profile picture">
+                            </div>
+
+                            <div class="profileInfo">
+                                <p class="profileName">Soem Chantola</p>
+                                <p class="profileRole">YouthServe Admin</p>
+                            </div>
+                        </div>
+
+                        <div class="profileLinks">
+                            <a href="profile.html" class="profileLink">My Profile</a>
+                            <a href="setting.html" class="profileLink">Account Settings</a>
+                            <button type="button" class="profileLink profileLogout" id="logoutBtn">Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="bottomBar">
+
+            <!-- SIDEBAR BACKDROP -->
+            <div class="drawerBackdrop" id="drawerBackdrop"></div>
+
+            <!-- SIDEBAR -->
+            <aside class="dashboard" id="dashboardDrawer" aria-label="Sidebar Menu">
+
+                <!-- Sidebar Header -->
+                <div class="drawerHeader">
+                    <img class="drawLogo" src="logo.png" alt="YouthServe">
+
+                    <button type="button" class="closeDrawerBtn" id="closeDrawerBtn" aria-label="Close Menu">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="drawerNav">
+
+                    <a href="admin.html" class="drawerLink">
+                        <p>Dashboard</p>
+                        <img src="home.png" alt="Home">
+                    </a>
+
+                    <a href="opportunity.html" class="drawerLink active">
+                        <p>Opportunities</p>
+                        <img src="opportunity.png" alt="Opportunity">
+                    </a>
+
+                    <a href="submission.html" class="drawerLink">
+                        <p>Submitted CVs</p>
+                        <img src="submit.png" alt="Submit">
+                    </a>
+
+                    <a href="placements.html" class="drawerLink">
+                        <p>Placements</p>
+                        <img src="replacement.png" alt="Placements">
+                    </a>
+
+                    <a href="setting.html" class="drawerLink">
+                        <p>Settings</p>
+                        <img src="setting.png" alt="Settings">
+                    </a>
+
+                </nav>
+            </aside>
+
+            <!-- MAIN PAGE -->
+            <div class="mainPage">
+
+                <!-- VOLUNTEER ROLES -->
+                <div class="volunteer">
+                    <div class="volunteerHeader">
+                        <h3>Volunteer Roles</h3>
+
+                        <button type="button" class="addOpportunityBtn" id="addOpportunityBtn">
+                            + Add Opportunity
+                        </button>
+                    </div>
+                                        <!-- ADD OPPORTUNITY FORM -->
+                    <div class="addOpportunityForm" id="addOpportunityForm">
+
+                        <h3>Create New Opportunity</h3>
+
+                        <div class="formGroup">
+                            <label for="opportunityName">Opportunity Name</label>
+                            <input type="text" id="opportunityName" placeholder="Enter opportunity name">
+                        </div>
+
+                        <div class="formGroup">
+                            <label for="organization">Organization</label>
+                            <input type="text" id="organization" placeholder="Enter organization name">
+                        </div>
+
+                        <div class="formGroup">
+                            <label for="deadline">Application Deadline</label>
+                            <input type="date" id="deadline">
+                        </div>
+
+                        <div class="formActions">
+                            <button type="button" class="cancelBtn" id="cancelBtn">Cancel</button>
+                            <button type="button" class="saveBtn">Save Opportunity</button>
+                        </div>
+
+                    </div>
+
+                    <div class="tableWrap">
+                        <table class="rolesTable">
+                            <thead>
+                                <tr>
+                                    <th>Opportunity</th>
+                                    <th>Organization</th>
+                                    <th>Applicants</th>
+                                    <th>Status</th>
+                                    <th>Deadline</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="opportunityTable">
+                                <tr>
+                                    <td class="roleTitle">Community Garden Coordinator</td>
+                                    <td>YouthServe Community Garden</td>
+                                    <td>
+                                        <span>28 applied</span>
+                                        <small>(8 pending CVs)</small>
+                                    </td>
+                                    <td><span class="badge badge--open">Open</span></td>
+                                    <td>Dec 22, 2026</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="roleTitle">Youth Literacy Mentor</td>
+                                    <td>Read &amp; Rise Initiative</td>
+                                    <td>
+                                        <span>42 applied</span>
+                                        <small>(9 pending CVs)</small>
+                                    </td>
+                                    <td><span class="badge badge--open">Open</span></td>
+                                    <td>Jan 15, 2027</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="roleTitle">Elderly Care Companion</td>
+                                    <td>Warm Hearts Senior Care</td>
+                                    <td><span>18 applied</span></td>
+                                    <td><span class="badge badge--closed">Closed</span></td>
+                                    <td>Nov 30, 2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

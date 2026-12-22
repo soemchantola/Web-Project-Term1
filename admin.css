@@ -2,7 +2,6 @@ html,
 body{
   padding: 0;
   margin: 0;
-
 }
 .logo {
   display: flex;
@@ -611,8 +610,30 @@ body{
   font-family: "myFont";
   src: url("myFont.ttf");
 }
+
+:root {
+    --bg-color: #f4f7f4;
+    --card-color: #ffffff;
+    --text-color: #202820;
+    --border-color: #e5e5e5;
+    --primary-color: #489b7d;
+    --table-header: #f5f8f5;
+}
+
+.dark-mode {
+    --bg-color: #151b18;
+    --card-color: #222c26;
+    --text-color: #f1f5f2;
+    --border-color: #38453d;
+    --primary-color: #65b995;
+    --table-header: #29362e;
+}
+
 body {
   font-family: "myFont", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 .is-hidden{
   display: none !important;
@@ -833,4 +854,284 @@ body {
   .drawerHeader{
     display: none;
   }
+}
+
+.addOpportunityBtn {
+  background-color: #458f72;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: "myFont";
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.addOpportunityBtn:hover {
+  background-color: #18382b;
+}
+
+.addOpportunityForm {
+  display: none;
+  background-color: #ffffff;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.addOpportunityForm h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.formGroup label {
+  font-family: "myFont";
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formGroup input {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px;
+  border: 1px solid #d5d5d5;
+  border-radius: 7px;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.formGroup input:focus {
+  border-color: #489b7d;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancelBtn,
+.saveBtn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  font-family: "myFont";
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  background-color: #eeeeee;
+  color: #333333;
+}
+
+.saveBtn {
+  background-color: #489b7d;
+  color: white;
+}
+
+
+/* DARK MODE STYLES */
+.dark-mode {
+  color-scheme: dark;
+}
+
+.dark-mode .main,
+.dark-mode .bottomBar,
+.dark-mode .mainPage {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.dark-mode .topBar,
+.dark-mode .dashboard,
+.dark-mode .volunteer,
+.dark-mode .queue,
+.dark-mode .notifDropdown,
+.dark-mode .profileDropdown,
+.dark-mode .addOpportunityForm {
+  background-color: var(--card-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.dark-mode .topBar,
+.dark-mode .dashboard {
+  border-color: var(--border-color);
+}
+
+.dark-mode .drawerHeader,
+.dark-mode .notifHeader,
+.dark-mode .profileHeader {
+  color: var(--text-color);
+  border-color: var(--border-color);
+  background-color: var(--card-color);
+}
+
+.dark-mode .drawerLink,
+.dark-mode .closeDrawerBtn,
+.dark-mode .profileLink,
+.dark-mode .notifTitle,
+.dark-mode .profileName,
+.dark-mode .volunteerHeader h3,
+.dark-mode .queueHeader h3,
+.dark-mode .rolesTable td {
+  color: var(--text-color);
+}
+
+.dark-mode .drawerLink:hover,
+.dark-mode .drawerLink.active,
+.dark-mode .profileLink:hover {
+  background-color: var(--table-header);
+  color: var(--primary-color);
+}
+
+.dark-mode .searchInput,
+.dark-mode .formGroup input {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.dark-mode .searchInput::placeholder,
+.dark-mode .formGroup input::placeholder {
+  color: #aab7ae;
+}
+
+.dark-mode .searchInput:focus,
+.dark-mode .formGroup input:focus {
+  border-color: var(--primary-color);
+}
+
+.dark-mode .notifItem {
+  border-color: var(--border-color);
+}
+
+.dark-mode .notifItem.is-unread,
+.dark-mode .profileHeader,
+.dark-mode .submissionCard {
+  background-color: var(--table-header);
+}
+
+.dark-mode .notifDesc,
+.dark-mode .notifTime,
+.dark-mode .profileRole,
+.dark-mode .rolesTable td small,
+.dark-mode .submissionRole,
+.dark-mode .submissionMeta {
+  color: #b8c5bc;
+}
+
+.dark-mode .notifHeader,
+.dark-mode .submissionMeta {
+  border-color: var(--border-color);
+}
+
+.dark-mode .rolesTable th {
+  background-color: var(--table-header);
+  color: #c4d2c8;
+  border-color: var(--border-color);
+}
+
+.dark-mode .rolesTable td {
+  border-color: var(--border-color);
+}
+
+.dark-mode .rolesTable tbody tr:hover {
+  background-color: var(--table-header);
+}
+
+.dark-mode .badge--open {
+  background-color: #254b37;
+  color: #a9e4bf;
+}
+
+.dark-mode .badge--closed {
+  background-color: #39413d;
+  color: #d0d7d2;
+}
+
+.dark-mode .badge--reviewed {
+  background-color: #254b37;
+  color: #a9e4bf;
+}
+
+.dark-mode .badge--pending {
+  background-color: #554323;
+  color: #f4d18a;
+}
+
+.dark-mode .queueCount {
+  background-color: var(--table-header);
+  color: var(--primary-color);
+}
+
+.dark-mode .submissionCard {
+  border-color: var(--border-color);
+}
+
+.dark-mode .addOpportunityBtn,
+.dark-mode .saveBtn {
+  background-color: var(--primary-color);
+  color: #102018;
+}
+
+.dark-mode .addOpportunityBtn:hover,
+.dark-mode .saveBtn:hover {
+  background-color: #79c9a4;
+}
+
+.dark-mode .cancelBtn {
+  background-color: #39413d;
+  color: var(--text-color);
+}
+
+.dark-mode .formGroup label,
+.dark-mode .addOpportunityForm h3 {
+  color: var(--text-color);
+}
+
+.dark-mode .drawerBackdrop {
+  background-color: rgba(0, 0, 0, 0.58);
+}
+
+.dark-mode .top {
+  background-color: transparent;
+}
+
+.dark-mode .item1 {
+  color: var(--text-color);
+}
+
+.dark-mode .a1,
+.dark-mode .b1,
+.dark-mode .c1,
+.dark-mode .d1 {
+  background-color: #343d34;
+  border-color: #465349;
+  color: var(--text-color);
+}
+
+.dark-mode .queueHeader h3 {
+  color: var(--text-color);
+}
+
+/* Keep native date controls readable in Dark Mode */
+.dark-mode input {
+  color-scheme: dark;
 }
