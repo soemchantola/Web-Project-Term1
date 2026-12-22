@@ -169,57 +169,76 @@ if(submittedButton){
 const addOpportunityBtn = document.getElementById("addOpportunityBtn");
 const addOpportunityForm = document.getElementById("addOpportunityForm");
 const cancelBtn = document.getElementById("cancelBtn");
-const saveBtn = document.querySelector(".saveBtn")
+const saveBtn = document.querySelector(".saveBtn");
 
 const opportunityName = document.getElementById("opportunityName");
 const organization = document.getElementById("organization");
 const deadline = document.getElementById("deadline");
 
-addOpportunityBtn.addEventListener("click", function() {
-  addOpportunityForm.style.display = "block";
-});
+const opportunityTable = document.getElementById("opportunityTable");
 
-cancelBtn.addEventListener("click", function() {
-  addOpportunityForm.style.display = "none";
-});
+if (addOpportunityBtn && addOpportunityForm && cancelBtn && saveBtn) {
 
-saveBtn.addEventListener("click", function() {
-  const name = opportunityName.value.trim();
-    const org = organization.value.trim();
-    const date = new Date(deadline.value + "T00:00:00").toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric"
+    // Open Form
+    addOpportunityBtn.addEventListener("click", function() {
+        addOpportunityForm.style.display = "block";
     });
 
-    if (name === "" || org === "" || date === "") {
-        alert("Please fill in all fields.");
-        return;
-    }
+    // Close Form
+    cancelBtn.addEventListener("click", function() {
+        addOpportunityForm.style.display = "none";
+    });
 
-    const newRow = document.createElement("tr");
+    // Save Opportunity
+    saveBtn.addEventListener("click", function() {
+        saveBtn.addEventListener("click", function() {
+        const name = opportunityName.value.trim();
+        const org = organization.value.trim();
+        const date = new Date(deadline.value + "T00:00:00").toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
 
-    newRow.innerHTML = `
-        <td class="roleTitle">${name}</td>
-        <td>${org}</td>
-        <td><span>0 applied</span></td>
-        <td><span class="badge badge--open">Open</span></td>
-        <td>${date}</td>
-    `;
+          if (name === "" || org === "" || date === "") {
+              alert("Please fill in all fields.");
+              return;
+          }
 
-    opportunityTable.appendChild(newRow);
+          const newRow = document.createElement("tr");
 
-    opportunityName.value = "";
-    organization.value = "";
-    deadline.value = "";
+          newRow.innerHTML = `
+              <td class="roleTitle">${name}</td>
+              <td>${org}</td>
+              <td><span>0 applied</span></td>
+              <td><span class="badge badge--open">Open</span></td>
+              <td>${date}</td>
+          `;
 
-    addOpportunityForm.style.display = "none";
+          opportunityTable.appendChild(newRow);
 
-    alert("Opportunity added successfully!");
-});
+          opportunityName.value = "";
+          organization.value = "";
+          deadline.value = "";
+
+          addOpportunityForm.style.display = "none";
+
+          alert("Opportunity added successfully!");
+      });
+    });
+
+}
+
+// DARK MODE
 
 const darkModeBtn = document.getElementById("darkModeBtn");
 
-darkModeBtn.addEventListener("click", function() {
-  document.body.classList.toggle("dark-mode");
-});
+if (darkModeBtn) {
+    darkModeBtn.addEventListener("click", function() {
+        document.body.classList.toggle("dark-mode");
+
+        console.log(
+            document.body.classList.contains("dark-mode")
+        );
+    });
+}
