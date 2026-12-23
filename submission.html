@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="main">
+
+        <!-- TOP BAR -->
+        <div class="topBar">
+
+            <!-- Logo and Menu -->
+            <div class="logo">
+                <img class="menu" id="menuBtn" src="menu.png" alt="Menu">
+                <img class="logoImg" src="logo.png" alt="YouthServe logo">
+            </div>
+
+            <!-- Right Side -->
+            <div class="topRight">
+
+                <!-- Search -->
+                <div class="search" id="searchContainer">
+                    <button type="button" class="iconBtn searchBtn" id="searchToggleBtn" aria-label="Search">
+                        <img src="search.png" alt="Search">
+                    </button>
+
+                    <input type="search" class="searchInput" id="dashboardSearchInput" placeholder="Search opportunities..." aria-label="Search opportunities">
+                </div>
+
+                <button type="button" class="iconBtn darkModeBtn" id="darkModeBtn" aria-label="Toggle dark mode"><span>☾</span></button>
+                
+                <!-- Notifications -->
+                <div class="notification" id="notificationContainer">
+                    <button type="button" class="iconBtn notificationBtn" id="notificationBtn" aria-label="Notifications" aria-expanded="false">
+                        <img src="notification.png" alt="Notifications">
+                        <span class="notifDot" id="notiDot">3</span>
+                    </button>
+
+                    <div class="notifDropdown" id="notifDropdown">
+                        <div class="notifHeader">
+                            <span>Notifications</span>
+                            <button type="button" class="markReadBtn" id="markReadBtn">Mark all read</button>
+                        </div>
+
+                        <div class="notifList">
+                            <div class="notifItem is-unread">
+                                <p class="notifTitle">New CV submitted</p>
+                                <p class="notifDesc">Sokha Chan applied for Community Garden Coordinator</p>
+                                <span class="notifTime">2h ago</span>
+                            </div>
+
+                            <div class="notifItem is-unread">
+                                <p class="notifTitle">Pending review reminder</p>
+                                <p class="notifDesc">9 CVs are waiting for Youth Literacy Mentor</p>
+                                <span class="notifTime">5h ago</span>
+                            </div>
+
+                            <div class="notifItem">
+                                <p class="notifTitle">Role closed</p>
+                                <p class="notifDesc">Elderly Care Companion reached its deadline</p>
+                                <span class="notifTime">Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div class="profile" id="profileContainer">
+                    <button type="button" class="iconBtn profileBtn" id="profileBtn" aria-label="Profile menu" aria-expanded="false">
+                        <img src="profile.png" alt="Profile">
+                    </button>
+
+                    <div class="profileDropdown" id="profileDropdown">
+                        <div class="profileHeader">
+                            <div class="profileAvatar">
+                                <img src="profilePic.png" alt="Profile picture">
+                            </div>
+
+                            <div class="profileInfo">
+                                <p class="profileName">Soem Chantola</p>
+                                <p class="profileRole">YouthServe Admin</p>
+                            </div>
+                        </div>
+
+                        <div class="profileLinks">
+                            <a href="profile.html" class="profileLink">My Profile</a>
+                            <a href="setting.html" class="profileLink">Account Settings</a>
+                            <button type="button" class="profileLink profileLogout" id="logoutBtn">Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="bottomBar">
+
+            <!-- SIDEBAR BACKDROP -->
+            <div class="drawerBackdrop" id="drawerBackdrop"></div>
+
+            <!-- SIDEBAR -->
+            <aside class="dashboard" id="dashboardDrawer" aria-label="Sidebar Menu">
+
+                <!-- Sidebar Header -->
+                <div class="drawerHeader">
+                    <img class="drawLogo" src="logo.png" alt="YouthServe">
+
+                    <button type="button" class="closeDrawerBtn" id="closeDrawerBtn" aria-label="Close Menu">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="drawerNav">
+
+                    <a href="admin.html" class="drawerLink">
+                        <p>Dashboard</p>
+                        <img src="home.png" alt="Home">
+                    </a>
+
+                    <a href="opportunities.html" class="drawerLink">
+                        <p>Opportunities</p>
+                        <img src="opportunity.png" alt="Opportunity">
+                    </a>
+
+                    <a href="submission.html" class="drawerLink active">
+                        <p>Submitted CVs</p>
+                        <img src="submit.png" alt="Submit">
+                    </a>
+
+                </nav>
+            </aside>
+
+            <!-- MAIN PAGE -->
+            <div class="mainPage">
+                
+                <!-- SUBMITTED CVS -->
+                <div class="volunteer">
+
+                    <div class="volunteerHeader">
+                        <h3>Submitted CVs</h3>
+                    </div>
+
+                    <!-- CV STATISTICS -->
+                    <div class="cvStats">
+
+                        <div class="cvStatCard">
+                            <h2>24</h2>
+                            <p>Total Submissions</p>
+                        </div>
+
+                        <div class="cvStatCard">
+                            <h2>8</h2>
+                            <p>Pending Review</p>
+                        </div>
+
+                        <div class="cvStatCard">
+                            <h2>12</h2>
+                            <p>Reviewed</p>
+                        </div>
+
+                        <div class="cvStatCard">
+                            <h2>4</h2>
+                            <p>Accepted</p>
+                        </div>
+
+                    </div>
+
+                    <!-- SEARCH -->
+                    <div class="cvToolbar">
+                        <div class="cvSearch">
+                            <input type="search" id="cvSearchInput" placeholder="Search applicant name...">
+                        </div>
+                    </div>
+
+                    <!-- SUBMITTED CV TABLE -->
+                    <div class="tableWrap">
+                        <table class="rolesTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>Opportunity</th>
+                                    <th>Submitted Date</th>
+                                    <th>CV</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="cvTable">
+                                <tr>
+                                    <td class="roleTitle">Thy Reaksmey</td>
+                                    <td>Community Garden Coordinator</td>
+                                    <td>Dec 22, 2026</td>
+                                    <td><a href="#" class="cvLink">View CV</a></td>
+                                    <td><span class="badge badge--pending">Pending</span></td>
+                                    <td>
+                                        <button type="button" class="reviewBtn" data-cv="thyCV.pdf">Review</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="roleTitle">Morb Monita</td>
+                                    <td>Community Garden Coordinator</td>
+                                    <td>Dec 21, 2026</td>
+                                    <td><a href="#" class="cvLink">View CV</a></td>
+                                    <td><span class="badge badge--reviewed">Reviewed</span></td>
+                                    <td>
+                                        <button type="button" class="reviewBtn" data-cv="monitaCV.png">Review</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="roleTitle">Son Nit</td>
+                                    <td>Youth Literacy Mentor</td>
+                                    <td>Dec 20, 2026</td>
+                                    <td><a href="#" class="cvLink">View CV</a></td>
+                                    <td><span class="badge badge--open">Accepted</span></td>
+                                    <td>
+                                        <button type="button" class="reviewBtn" data-cv="sonnitCV.png">Review</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CV PREVIEW MODAL -->
+            <div class="reviewModal" id="reviewModal">
+
+                <div class="reviewModalContent">
+
+                    <div class="reviewModalHeader">
+                        <h3>CV Preview</h3>
+
+                        <button type="button" id="closeReviewBtn">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="cvPreview" id="cvPreview">
+                    </div>
+
+                </div>
+
+            </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

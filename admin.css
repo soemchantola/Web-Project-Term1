@@ -1135,3 +1135,186 @@ body {
 .dark-mode input {
   color-scheme: dark;
 }
+
+.dark-mode .cvStatCard {
+  background-color: #1b241f;
+}
+
+/* CV STATISTICS */
+
+.cvStats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.cvStatCard {
+    background-color: #f4f7f4;
+    border: 1px solid #dce5dc;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.cvStatCard h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #489b7d;
+}
+
+.cvStatCard p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #526358;
+}
+
+/* CV SEARCH */
+
+.cvToolbar {
+    margin: 24px 0;
+}
+
+.cvSearch {
+    width: 100%;
+    max-width: 400px;
+}
+
+.cvSearch input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    font-family: "myFont";
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.cvSearch input:focus {
+    border-color: #489b7d;
+}
+
+
+/* SUBMITTED CV TABLE */
+
+.cvLink {
+    color: #489b7d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cvLink:hover {
+    text-decoration: underline;
+}
+
+.reviewBtn {
+    background-color: #489b7d;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-family: "myFont";
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.reviewBtn:hover {
+    background-color: #18382b;
+}
+
+
+/* CV PREVIEW MODAL */
+
+.reviewModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.reviewModalContent {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    padding: 20px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.reviewModalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.reviewModalHeader h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.reviewModalHeader button {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.cvPreview {
+    flex: 1;
+    overflow: auto;
+    text-align: center;
+    background-color: #333333;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.cvPreview img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.cvPreview iframe {
+    width: 100%;
+    height: 70vh;
+    border: none;
+    background-color: white;
+}
+
+/* DARK MODE BUTTON */
+.darkModeBtn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background-color: var(--card-color);
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.darkModeBtn span {
+    font-size: 25px;
+    line-height: 1;
+}
+
+.darkModeBtn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: rotate(15deg);
+}

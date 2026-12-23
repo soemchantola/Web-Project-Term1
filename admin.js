@@ -242,3 +242,71 @@ if (darkModeBtn) {
         );
     });
 }
+
+// CV PREVIEW
+document.addEventListener("DOMContentLoaded", function() {
+
+    const reviewButtons = document.querySelectorAll(".reviewBtn");
+    const reviewModal = document.getElementById("reviewModal");
+    const cvPreview = document.getElementById("cvPreview");
+    const closeReviewBtn = document.getElementById("closeReviewBtn");
+
+    // Check that the modal exists
+    if (!reviewModal || !cvPreview || !closeReviewBtn) {
+        return;
+    }
+
+    // Open CV
+    reviewButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+
+            const cvFile = button.dataset.cv;
+
+            cvPreview.innerHTML = "";
+
+            if (cvFile.endsWith(".pdf")) {
+                const pdf = document.createElement("iframe");
+                pdf.src = cvFile;
+                cvPreview.appendChild(pdf);
+            } else {
+                const image = document.createElement("img");
+                image.src = cvFile;
+                image.alt = "Applicant CV";
+                cvPreview.appendChild(image);
+            }
+
+            reviewModal.style.display = "flex";
+        });
+    });
+
+    // Close button
+    closeReviewBtn.addEventListener("click", function() {
+        reviewModal.style.display = "none";
+        cvPreview.innerHTML = "";
+    });
+});
+
+// SEARCH SUBMITTED CVS
+document.addEventListener("DOMContentLoaded", function() {
+
+    const cvSearchInput = document.getElementById("cvSearchInput");
+    const cvTable = document.getElementById("cvTable");
+
+    if (!cvSearchInput || !cvTable) return;
+
+    cvSearchInput.addEventListener("input", function() {
+
+        const searchValue = this.value.toLowerCase().trim();
+        const rows = cvTable.querySelectorAll("tr");
+
+        rows.forEach(function(row) {
+
+            const applicantName = row.cells[0].textContent.toLowerCase();
+
+            row.style.display = applicantName.includes(searchValue) ? "" : "none";
+
+        });
+
+    });
+
+});
