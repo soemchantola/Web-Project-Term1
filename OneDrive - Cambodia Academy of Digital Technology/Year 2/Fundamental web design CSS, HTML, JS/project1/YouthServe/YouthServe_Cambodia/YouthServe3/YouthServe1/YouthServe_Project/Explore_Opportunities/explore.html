@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Explore Opportunities | YouthServe
+  </title>
+  <link href="explore.css" rel="stylesheet"/>
+  <script defer="" src="explore.js">
+  </script>
+ </head>
+ <body><!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Explore Opportunities | YouthServe
+  </title>
+  <link href="explore.css" rel="stylesheet"/>
+  <script defer="" src="explore.js">
+  </script>
+ </head>
+ <body>
+  <header class="navbar">
+   <a class="logo" href="../Home/home.html">
+    <span class="logo-mark">
+        <img src="../photo/logo-icon.png" alt="YouthServe logo">
+    </span>
+    Youth
+    <span>Serve</span>
+   </a>
+   <nav class="menu">
+    <a href="../Home/home.html"> Home</a>
+    <a href="../Explore_Opportunities/explore.html"> Explore Opportunities</a>
+    <a href="../Organization/organization.html"> Organizations</a>
+    <a class="active" href="../About_Us/about.html"> About Us</a>
+   </nav>
+   <div class="nav-actions">
+    <a class="nav-login" data-guest="" href="../Account/account.html?mode=login"> Log in </a>
+    <a class="button button-small" data-guest="" href="../Account/account.html?mode=register"> Join us
+    </a>
+    <a class="nav-login hidden" data-user="" href="../Profile/profile.html"> My profile</a>
+    <a class="button button-small hidden" data-user="" href="../Profile/profile.html#applications"> My applications</a>
+    <button class="nav-login hidden" data-logout=""> Log out</button>
+   </div>
+  </header>
+  <main>
+   <section class="page-hero">
+    <p class="eyebrow"> FIND YOUR WAY TO HELP</p>
+    <h1> Explore opportunities<span>.</span></h1>
+    <p> Find a cause you care about and take your first step toward making a difference.</p>
+   </section>
+   <section class="section section-pad">
+    <div class="filter-row">
+     <div>
+      <p class="eyebrow">VOLUNTEER WITH PURPOSE
+      </p>
+      <h2> All opportunities</h2>
+     </div>
+     <input class="search-input" id="opportunitySearch" placeholder="Search by title, cause or location..." type="search"/>
+    </div>
+    <div class="card-grid two-grid" id="opportunityGrid">
+     <article class="opportunity-card reveal" data-search="community beach cleanup environment kep green cambodia">
+      <div class="card-top">
+       <span class="initial initial-green">GC
+       </span>
+       <span class="tag"> Environment</span>
+      </div>
+      <h3>Community Beach Cleanup</h3>
+      <p class="muted strong">Green Cambodia</p>
+      <p>Join a team of young changemakers restoring Kep's beautiful beaches and keeping the coastline clean.</p>
+      <p class="meta">&target; Kep, Cambodia &middot;◷ 1 day</p>
+      <p class="meta">Deadline: May 28</p>
+      <button class="button apply-button" data-index="0">View details &amp; apply &rarr;</button>
+     </article>
+     <article class="opportunity-card reveal" data-search="english teaching volunteer education phnom penh">
+      <div class="card-top">
+       <span class="initial initial-yellow"> EA</span>
+       <span class="tag">Education</span>
+      </div>
+      <h3>English Teaching Volunteer</h3>
+      <p class="muted strong"> Education for All</p>
+      <p>Support engaging after-school English lessons for students aged 10&ndash;14 alongside local educators.</p>
+      <p class="meta">&target; Phnom Penh &middot;◷ 8 weeks</p>
+      <p class="meta">Deadline: June 04</p>
+      <button class="button apply-button" data-index="1">View details &amp; apply &rarr;</button>
+     </article>
+     <article class="opportunity-card reveal" data-search="animal shelter assistant animal welfare siem reap paw rescue">
+      <div class="card-top">
+       <span class="initial initial-pink">PR</span>
+       <span class="tag">Animal Welfare</span>
+      </div>
+      <h3>Animal Shelter Assistant</h3>
+      <p class="muted strong">Paw Rescue</p>
+      <p>Help care for rescued animals, support daily shelter activities, and create adoption content.</p>
+      <p class="meta">&target; Siem Reap&middot;◷ 4 weeks</p>
+      <p class="meta"> Deadline: June 12</p>
+      <button class="button apply-button" data-index="2">View details &amp; apply &rarr;</button>
+     </article>
+     <article class="opportunity-card reveal" data-search="youth event volunteer events culture remote phnom penh youth connect">
+      <div class="card-top">
+       <span class="initial initial-purple">YC</span>
+       <span class="tag">Events &amp; Culture</span>
+      </div>
+      <h3>Youth Event Volunteer</h3>
+      <p class="muted strong">Youth Connect</p>
+      <p> Help deliver a national youth leadership forum through teamwork, coordination, and creativity.</p>
+      <p class="meta">&target; Remote &amp; Phnom Penh &middot;◷ 2 weeks</p>
+      <p class="meta">Deadline: June 18</p>
+      <button class="button apply-button" data-index="3">View details &amp; apply &rarr;</button>
+     </article>
+    </div>
+    <p class="empty-message hidden" id="noResults">No opportunities found. Try another search.</p>
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="footer-bottom">
+    <span> &copy; 2026 YouthServe. Made for positive change.</span>
+    <a href="../About_Us/about.html"> Learn about us &rarr;</a>
+   </div>
+  </footer>
+  <div class="modal hidden" id="opportunityModal">
+   <div class="modal-card">
+    <button class="close-button" id="closeOpportunity">&times;</button>
+    <div id="opportunityDetails"></div>
+    <hr/>
+    <h2>Apply for this opportunity</h2>
+    <p class="muted"> Complete the form and attach your CV.</p>
+    <form id="applicationForm">
+     <input id="applicationOpportunity" type="hidden"/>
+     <label for="applicantName">Full name</label>
+     <input id="applicantName" required=""/>
+     <label for="applicantEmail"> Email address</label>
+     <input id="applicantEmail" required="" type="email"/>
+     <label for="applicantReason">Why would you like to volunteer?</label>
+     <textarea id="applicantReason" required="" rows="3"></textarea>
+     <label for="applicantCV">Upload your CV (PDF, DOC, DOCX)</label>
+     <input accept=".pdf,.doc,.docx" id="applicantCV" required="" type="file"/>
+     <button class="button form-submit" type="submit">Submit application &rarr;</button>
+    </form>
+   </div>
+  </div>
+ </body>
+</html>
+
+  <header class="navbar">
+   <a class="logo" href="../Home/home.html">
+    <span class="logo-mark">
+     <img src="../photo/logo-icon.png" alt="YouthServe logo">
+    </span>
+    Youth
+    <span>
+     Serve
+    </span>
+   </a>
+   <nav class="menu">
+    <a href="../Home/home.html">
+     Home
+    </a>
+    <a class="active" href="../Explore_Opportunities/explore.html">
+     Explore Opportunities
+    </a>
+    <a href="../Organization/organization.html">
+     Organizations
+    </a>
+    <a href="../About_Us/about.html">
+     About Us
+    </a>
+   </nav>
+   <div class="nav-actions">
+    <a class="nav-login" data-guest="" href="../Account/account.html?mode=login">
+     Log in
+    </a>
+    <a class="button button-small" data-guest="" href="../Account/account.html?mode=register">
+     Join us
+    </a>
+    <a class="nav-login hidden" data-user="" href="../Profile/profile.html">
+     My profile
+    </a>
+    <a class="button button-small hidden" data-user="" href="../Profile/profile.html#applications">
+     My applications
+    </a>
+    <button class="nav-login hidden" data-logout="">
+     Log out
+    </button>
+   </div>
+  </header>
+  <main>
+   <section class="page-hero">
+    <p class="eyebrow">
+     FIND YOUR WAY TO HELP
+    </p>
+    <h1>
+     Explore opportunities
+     <span>
+      .
+     </span>
+    </h1>
+    <p>
+     Find a cause you care about and take your first step toward making a difference.
+    </p>
+   </section>
+   <section class="section section-pad">
+    <div class="filter-row">
+     <div>
+      <p class="eyebrow">
+       VOLUNTEER WITH PURPOSE
+      </p>
+      <h2>
+       All opportunities
+      </h2>
+     </div>
+     <input class="search-input" id="opportunitySearch" placeholder="Search by title, cause or location..." type="search"/>
+    </div>
+    <div class="card-grid two-grid" id="opportunityGrid">
+     <article class="opportunity-card reveal" data-search="community beach cleanup environment kep green cambodia">
+      <div class="card-top">
+       <span class="initial initial-green">
+        GC
+       </span>
+       <span class="tag">
+        Environment
+       </span>
+      </div>
+      <h3>
+       Community Beach Cleanup
+      </h3>
+      <p class="muted strong">
+       Green Cambodia
+      </p>
+      <p>
+       Join a team of young changemakers restoring Kep's beautiful beaches and keeping the coastline clean.
+      </p>
+      <p class="meta">
+       &target; Kep, Cambodia　 &middot;　◷ 1 day
+      </p>
+      <p class="meta">
+       Deadline: May 28
+      </p>
+      <button class="button apply-button" data-index="0">
+       View details &amp; apply &rarr;
+      </button>
+     </article>
+     <article class="opportunity-card reveal" data-search="english teaching volunteer education phnom penh">
+      <div class="card-top">
+       <span class="initial initial-yellow">
+        EA
+       </span>
+       <span class="tag">
+        Education
+       </span>
+      </div>
+      <h3>
+       English Teaching Volunteer
+      </h3>
+      <p class="muted strong">
+       Education for All
+      </p>
+      <p>
+       Support engaging after-school English lessons for students aged 10&ndash;14 alongside local educators.
+      </p>
+      <p class="meta">
+       &target; Phnom Penh　 &middot;　◷ 8 weeks
+      </p>
+      <p class="meta">
+       Deadline: June 04
+      </p>
+      <button class="button apply-button" data-index="1">
+       View details &amp; apply &rarr;
+      </button>
+     </article>
+     <article class="opportunity-card reveal" data-search="animal shelter assistant animal welfare siem reap paw rescue">
+      <div class="card-top">
+       <span class="initial initial-pink">
+        PR
+       </span>
+       <span class="tag">
+        Animal Welfare
+       </span>
+      </div>
+      <h3>
+       Animal Shelter Assistant
+      </h3>
+      <p class="muted strong">
+       Paw Rescue
+      </p>
+      <p>
+       Help care for rescued animals, support daily shelter activities, and create adoption content.
+      </p>
+      <p class="meta">
+       &target; Siem Reap　 &middot;　◷ 4 weeks
+      </p>
+      <p class="meta">
+       Deadline: June 12
+      </p>
+      <button class="button apply-button" data-index="2">
+       View details &amp; apply &rarr;
+      </button>
+     </article>
+     <article class="opportunity-card reveal" data-search="youth event volunteer events culture remote phnom penh youth connect">
+      <div class="card-top">
+       <span class="initial initial-purple">
+        YC
+       </span>
+       <span class="tag">
+        Events &amp; Culture
+       </span>
+      </div>
+      <h3>
+       Youth Event Volunteer
+      </h3>
+      <p class="muted strong">
+       Youth Connect
+      </p>
+      <p>
+       Help deliver a national youth leadership forum through teamwork, coordination, and creativity.
+      </p>
+      <p class="meta">
+       &target; Remote &amp; Phnom Penh　 &middot;　◷ 2 weeks
+      </p>
+      <p class="meta">
+       Deadline: June 18
+      </p>
+      <button class="button apply-button" data-index="3">
+       View details &amp; apply &rarr;
+      </button>
+     </article>
+    </div>
+    <p class="empty-message hidden" id="noResults">
+     No opportunities found. Try another search.
+    </p>
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="footer-bottom">
+    <span>
+     &copy; 2026 YouthServe. Made for positive change.
+    </span>
+    <a href="../About_Us/about.html">
+     Learn about us &rarr;
+    </a>
+   </div>
+  </footer>
+  <div class="modal hidden" id="opportunityModal">
+   <div class="modal-card">
+    <button class="close-button" id="closeOpportunity">
+     &times;
+    </button>
+    <div id="opportunityDetails">
+    </div>
+    <hr/>
+    <h2>
+     Apply for this opportunity
+    </h2>
+    <p class="muted">
+     Complete the form and attach your CV.
+    </p>
+    <form id="applicationForm">
+     <input id="applicationOpportunity" type="hidden"/>
+     <label for="applicantName">
+      Full name
+     </label>
+     <input id="applicantName" required=""/>
+     <label for="applicantEmail">
+      Email address
+     </label>
+     <input id="applicantEmail" required="" type="email"/>
+     <label for="applicantReason">
+      Why would you like to volunteer?
+     </label>
+     <textarea id="applicantReason" required="" rows="3"></textarea>
+     <label for="applicantCV">
+      Upload your CV (PDF, DOC, DOCX)
+     </label>
+     <input accept=".pdf,.doc,.docx" id="applicantCV" required="" type="file"/>
+     <button class="button form-submit" type="submit">
+      Submit application &rarr;
+     </button>
+    </form>
+   </div>
+  </div>
+ </body>
+</html>

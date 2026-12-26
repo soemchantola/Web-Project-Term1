@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   My Profile | YouthServe
+  </title>
+  <link href="profile.css" rel="stylesheet"/>
+  <script defer="" src="profile.js">
+  </script>
+ </head>
+ <body>
+  <!-- Top navigation -->
+  <header class="navbar">
+   <a class="logo" href="../Home/home.html">
+    <span class="logo-mark">
+     <img src="../photo/logo-icon.png" alt="YouthServe logo">
+    </span>
+    Youth
+    <span>
+     Serve
+    </span>
+   </a>
+   <nav class="menu">
+    <a href="../Home/home.html">
+     Home
+    </a>
+    <a href="../Explore_Opportunities/explore.html">
+     Explore Opportunities
+    </a>
+    <a href="../Organization/organization.html">
+     Organizations
+    </a>
+    <a href="../About_Us/about.html">
+     About Us
+    </a>
+   </nav>
+   <div class="nav-actions">
+    <a class="nav-login active" href="profile.html">
+     My profile
+    </a>
+    <button class="logout-button" data-logout="">
+     Log out
+    </button>
+   </div>
+  </header>
+  <main>
+   <!-- Welcome banner -->
+   <section class="profile-welcome">
+    <div>
+     <p class="eyebrow">
+      YOUR YOUTHSERVE SPACE
+     </p>
+     <h1>
+      Hello,
+      <span id="welcomeName">
+       Volunteer
+      </span>
+      !
+      <span class="wave">
+       ✦
+      </span>
+     </h1>
+     <p>
+      Every small action creates a little more good in the world.
+     </p>
+    </div>
+    <div aria-hidden="true" class="welcome-decoration">
+     <span>
+      ✿
+     </span>
+     <span>
+      ✦
+     </span>
+     <span>
+      ♡
+     </span>
+    </div>
+   </section>
+   <section class="dashboard">
+    <!-- Profile information -->
+    <article class="profile-card profile-main-card">
+     <div class="profile-card-top">
+      <div class="profile-avatar" id="profileInitials">
+       YS
+      </div>
+      <span class="member-label">
+       <span class="online-dot">
+       </span>
+       YouthServe member
+      </span>
+     </div>
+     <p class="eyebrow">
+      PERSONAL INFORMATION
+     </p>
+     <h2 id="profileName">
+      Your profile
+     </h2>
+     <p class="profile-subtitle">
+      Your volunteer journey starts with you.
+     </p>
+     <div class="profile-information" id="profileInformation">
+      <!-- JavaScript adds user details here -->
+     </div>
+     <button class="button button-green edit-profile-button" id="editProfileButton">
+      <span>
+       ✎
+      </span>
+      Edit profile
+     </button>
+    </article>
+    <!-- Right side dashboard -->
+    <div class="dashboard-right">
+     <section class="stats-grid">
+      <article class="stat-card">
+       <span class="stat-icon stat-icon-green">
+        ▣
+       </span>
+       <p>
+        Total applications
+       </p>
+       <strong id="totalApplications">
+        0
+       </strong>
+       <small>
+        Your volunteer attempts
+       </small>
+      </article>
+      <article class="stat-card">
+       <span class="stat-icon stat-icon-yellow">
+        ◷
+       </span>
+       <p>
+        Pending
+       </p>
+       <strong id="pendingApplications">
+        0
+       </strong>
+       <small>
+        Waiting for a response
+       </small>
+      </article>
+      <article class="stat-card">
+       <span class="stat-icon stat-icon-pink">
+        ♡
+       </span>
+       <p>
+        Accepted
+       </p>
+       <strong id="acceptedApplications">
+        0
+       </strong>
+       <small>
+        Opportunities joined
+       </small>
+      </article>
+     </section>
+     <!-- Applications -->
+     <section class="applications-panel" id="applications">
+      <div class="applications-heading">
+       <div>
+        <p class="eyebrow">
+         YOUR VOLUNTEER JOURNEY
+        </p>
+        <h2>
+         My applications
+         <span class="tiny-flower">
+          ✿
+         </span>
+        </h2>
+        <p class="muted">
+         Keep track of the opportunities you've applied for.
+        </p>
+       </div>
+       <a class="text-link" href="../Explore_Opportunities/explore.html">
+        Find opportunities &rarr;
+       </a>
+      </div>
+      <div class="application-list" id="applicationList">
+       <!-- JavaScript adds applications here -->
+      </div>
+     </section>
+    </div>
+   </section>
+   <!-- Friendly call-to-action -->
+   <section class="profile-cta">
+    <div class="cta-flower">
+     ✿
+    </div>
+    <div>
+     <p class="eyebrow">
+      READY FOR YOUR NEXT STEP?
+     </p>
+     <h2>
+      There are more ways to make a difference.
+     </h2>
+     <p>
+      Discover a new opportunity and keep growing through volunteering.
+     </p>
+    </div>
+    <a class="button button-yellow" href="../Explore_Opportunities/explore.html">
+     Explore opportunities &rarr;
+    </a>
+   </section>
+  </main>
+  <!-- Edit profile popup -->
+  <div class="edit-modal hidden" id="editProfileModal">
+   <div class="edit-modal-card">
+    <button aria-label="Close" class="modal-close" id="closeEditModal">
+     &times;
+    </button>
+    <p class="eyebrow">
+     UPDATE YOUR DETAILS
+    </p>
+    <h2>
+     Edit your profile
+    </h2>
+    <p class="muted">
+     Keep your contact information up to date.
+    </p>
+    <form id="editProfileForm">
+     <label for="editName">
+      Full name
+     </label>
+     <input id="editName" required="" type="text"/>
+     <label for="editEmail">
+      Email address
+     </label>
+     <input id="editEmail" required="" type="email"/>
+     <label for="editPhone">
+      Phone number
+     </label>
+     <input id="editPhone" required="" type="tel"/>
+     <button class="button button-green save-profile-button" type="submit">
+      Save changes
+     </button>
+    </form>
+   </div>
+  </div>
+  <footer class="footer">
+   <div class="footer-bottom">
+    <span>
+     &copy; 2026 YouthServe. Made for positive change.
+    </span>
+    <a href="../Home/home.html">
+     Back home &rarr;
+    </a>
+   </div>
+  </footer>
+ </body>
+</html>
